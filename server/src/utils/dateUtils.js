@@ -44,3 +44,40 @@ export const isValidDate = (value) => {
 export const isFutureDate = (value) => {
     return value > getTodayDate();
 };
+
+export const getDailyRange = (date) => {
+    return {
+        startDate: date,
+        endDate: date
+    };
+};
+
+
+export const getMonthToDateRange = (date) => {
+    return {
+        startDate: `${date.slice(0, 7)}-01`,
+        endDate: date
+    };
+};
+
+
+export const getPreviousMonthRange = (date) => {
+    const selectedDate = new Date(
+        `${date}T00:00:00.000Z`
+    );
+
+    const start = new Date(selectedDate);
+
+    start.setUTCDate(1);
+
+    start.setUTCMonth(start.getUTCMonth() - 1);
+
+    const end = new Date(selectedDate);
+
+    end.setUTCDate(0);
+
+    return {
+        startDate: start.toISOString().slice(0, 10),
+        endDate: end.toISOString().slice(0, 10)
+    };
+};
