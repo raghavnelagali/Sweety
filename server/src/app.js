@@ -3,7 +3,9 @@ import cors from "cors";
 import helmet from "helmet";
 import dotenv from "dotenv";
 import pool from "./config/db.js";
+
 import authRoutes from "./routes/auth.routes.js";
+import readingRoutes from "./routes/reading.routes.js";
 
 dotenv.config();
 
@@ -49,6 +51,7 @@ app.get("/api/health", async (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/readings", readingRoutes);
 
 // Route not found
 app.use((req, res) => {
