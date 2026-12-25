@@ -8,6 +8,10 @@ export default defineConfig({
 
         setupFiles: ["./tests/setup.js"],
 
+        pool: "threads",
+
+        maxWorkers: 1,
+
         fileParallelism: false,
 
         testTimeout: 15000,

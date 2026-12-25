@@ -14,6 +14,9 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
+import Readings from "./pages/Readings";
+import AddReading from "./pages/AddReading";
+import EditReading from "./pages/EditReading";
 
 const App = () => {
     return (
@@ -48,6 +51,22 @@ const App = () => {
                         path="/dashboard"
                         element={<Dashboard />}
                     />
+
+        <Route
+            path="/readings"
+            element={<Readings />}
+        />
+
+        <Route
+            path="/readings/new"
+            element={<AddReading />}
+        />
+
+        <Route
+            path="/readings/:id/edit"
+            element={<EditReading />}
+        />
+
                 </Route>
             </Route>
 
