@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { Link } from "react-router-dom";
 
 import { TIME_SLOTS } from "../../constants/timeSlots";
@@ -19,20 +19,27 @@ const ReadingForm = ({
     const [slotError, setSlotError] = useState("");
 
     const {
-        register,
-        handleSubmit,
-        watch,
-        formState: { errors, isSubmitting }
-    } = useForm({
-        defaultValues: initialValues || {
-            reading_date: getTodayDate(),
-            time_slot: "",
-            glucose_value: ""
-        }
-    });
+    register,
+    handleSubmit,
+    control,
+    formState: { errors, isSubmitting }
+} = useForm({
+    defaultValues: initialValues || {
+        reading_date: getTodayDate(),
+        time_slot: "",
+        glucose_value: ""
+    }
+});
 
-    const selectedDate = watch("reading_date");
-    const selectedSlot = watch("time_slot");
+    const selectedDate = useWatch({
+    control,
+    name: "reading_date"
+});
+
+const selectedSlot = useWatch({
+    control,
+    name: "time_slot"
+});
 
     useEffect(() => {
         let active = true;

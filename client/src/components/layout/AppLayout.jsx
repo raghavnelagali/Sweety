@@ -67,6 +67,15 @@ const AppLayout = () => {
             <i className="bi bi-plus-circle" />
             Add reading
           </NavLink>
+
+          <NavLink
+            to="/reports"
+            className="sidebar-link"
+            onClick={() => setSidebarOpen(false)}
+          >
+            <i className="bi bi-bar-chart-line" />
+            Reports
+          </NavLink>
         </nav>
 
         <button className="sidebar-link logout-button" onClick={handleLogout}>

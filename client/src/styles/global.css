@@ -466,3 +466,168 @@ a:hover {
         min-height: 60px;
     }
 }
+
+/* Statistics cards */
+
+.stat-card {
+    padding: 20px;
+}
+
+.stat-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 10px;
+    background: #e0f2ef;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--primary-color);
+}
+
+/* Daily readings */
+
+.daily-reading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.daily-reading-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.daily-slot-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 10px;
+    background: #f0fdfa;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+/* Recording progress */
+
+.recording-progress {
+    height: 10px;
+    border-radius: 20px;
+    background: #e2e8f0;
+}
+
+.recording-progress .progress-bar {
+    background: var(--primary-color);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* Report tabs */
+
+.report-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+.report-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.report-tab:hover {
+    color: var(--primary-color);
+    background: #e2e8f0;
+}
+
+.report-tab-active,
+.report-tab-active:hover {
+    background: var(--primary-color);
+    color: #ffffff;
+}
+
+.report-period {
+    display: inline-flex;
+    align-items: center;
+    background: #e0f2ef;
+    color: var(--primary-dark);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Responsive dashboard and reports */
+
+@media (max-width: 575px) {
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-title {
+        font-size: 12px;
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
+
+    .stat-icon {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        font-size: 14px;
+    }
+
+    .report-tab {
+        flex-basis: 100%;
+        justify-content: flex-start;
+        padding: 12px;
+    }
+
+    .daily-slot-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 17px;
+    }
+
+    .daily-reading-row {
+        font-size: 13px;
+    }
+}
