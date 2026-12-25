@@ -43,6 +43,29 @@ Developed as a technical assignment for the **Kenpath Junior Full Stack Develope
 - Average glucose rounded to one decimal place
 - Friendly loading, error and empty states
 
+### Bonus Features
+
+#### 1. Server-Side Pagination
+
+- PostgreSQL pagination using parameterized `LIMIT` and `OFFSET` queries.
+- Configurable page sizes with a default of 20 readings per page.
+- Previous, next and numbered page navigation.
+- Total record count, total pages and current page metadata.
+- Date filtering combined with pagination.
+- Automatic page reset when filters or page size change.
+- Automatic adjustment when the last reading on a page is deleted.
+- Backward-compatible unpaginated requests for reading forms and existing functionality.
+
+#### 2. Monthly Glucose Trend Visualization
+
+- Interactive and responsive line chart using Recharts.
+- Daily maximum, minimum and average glucose measurements for the previous calendar month.
+- PostgreSQL aggregation using `GROUP BY`, `MAX`, `MIN`, `AVG` and `COUNT`.
+- Calendar date generation using `generate_series()`.
+- Missing measurements displayed as gaps rather than zero values.
+- Interactive tooltips showing the date, glucose statistics and reading count.
+- Recorded-day count and user-specific chart data.
+
 ## Technology Stack
 
 | Layer | Technologies |
