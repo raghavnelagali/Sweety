@@ -3,7 +3,8 @@ import {
     getReadings,
     getReadingById,
     updateReading,
-    deleteReading
+    deleteReading,
+    getPaginatedReadings
 } from "../services/reading.service.js";
 
 
@@ -28,23 +29,44 @@ export const create = async (req, res, next) => {
 
 export const getAll = async (req, res, next) => {
     try {
-        const readings = await getReadings(
+        const { date, page, limit } = req.query;
+
+        // Preserve the original API behavior when
+        // pagination parameters are not provided.
+
+        if (page === undefined && limit === undefined) {
+            const readings = await getReadings(
+                req.user.id,
+                date
+            );
+
+            return res.status(200).json({
+                success: true,
+                message: "Readings retrieved successfully.",
+                count: readings.length,
+                data: readings
+            });
+        }
+
+        const result = await getPaginatedReadings(
             req.user.id,
-            req.query.date
+            date,
+            Number(page ?? 1),
+            Number(limit ?? 20)
         );
 
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             message: "Readings retrieved successfully.",
-            count: readings.length,
-            data: readings
+            count: result.readings.length,
+            data: result.readings,
+            pagination: result.pagination
         });
 
     } catch (error) {
         next(error);
     }
 };
-
 
 export const getOne = async (req, res, next) => {
     try {

@@ -1,9 +1,24 @@
 import api from "./axios";
 
-export const getReadings = async (date) => {
-    const response = await api.get("/readings", {
-        params: date ? { date } : {}
-    });
+export const getReadings = async (
+    date,
+    pagination
+) => {
+    const params = {};
+
+    if (date) {
+        params.date = date;
+    }
+
+    if (pagination) {
+        params.page = pagination.page;
+        params.limit = pagination.limit;
+    }
+
+    const response = await api.get(
+        "/readings",
+        { params }
+    );
 
     return response.data;
 };

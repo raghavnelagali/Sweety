@@ -11,7 +11,8 @@ import {
 import {
     readingValidator,
     readingIdValidator,
-    readingQueryValidator
+    readingQueryValidator,
+    paginationValidator
 } from "../validators/reading.validator.js";
 
 import protect from "../middlewares/auth.middleware.js";
@@ -34,6 +35,7 @@ router.post(
 router.get(
     "/",
     readingQueryValidator,
+    paginationValidator,
     validate,
     getAll
 );

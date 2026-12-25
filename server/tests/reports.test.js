@@ -262,4 +262,209 @@ describe("Reports API", () => {
         }
     });
 
+
+    it("returns every date in the previous month", async () => {
+        const response = await getReport(
+            "monthly",
+            "2026-12-24"
+        );
+
+        expect(response.status).toBe(200);
+
+        const chartData = response.body.data.chartData;
+
+        expect(chartData).toHaveLength(30);
+
+        expect(chartData[0].date)
+            .toBe("2026-11-01");
+
+        expect(chartData[29].date)
+            .toBe("2026-11-30");
+    });
+
+
+    it("calculates daily chart statistics correctly", async () => {
+        const response = await getReport(
+            "monthly",
+            "2026-12-24"
+        );
+
+        expect(response.status).toBe(200);
+
+        const chartData = response.body.data.chartData;
+
+        const november5 = chartData.find(
+            item => item.date === "2026-11-05"
+        );
+
+        const november20 = chartData.find(
+            item => item.date === "2026-11-20"
+        );
+
+        expect(november5).toEqual({
+            date: "2026-11-05",
+            maximum: 130,
+            minimum: 90,
+            average: 110,
+            count: 2
+        });
+
+        expect(november20).toEqual({
+            date: "2026-11-20",
+            maximum: 155,
+            minimum: 105,
+            average: 130,
+            count: 2
+        });
+    });
+
+
+    it("returns null glucose values for missing dates", async () => {
+        const response = await getReport(
+            "monthly",
+            "2026-12-24"
+        );
+
+        expect(response.status).toBe(200);
+
+        const missingDate =
+            response.body.data.chartData.find(
+                item => item.date === "2026-11-06"
+            );
+
+        expect(missingDate).toEqual({
+            date: "2026-11-06",
+            maximum: null,
+            minimum: null,
+            average: null,
+            count: 0
+        });
+    });
+
+
+    it("handles monthly chart data without readings", async () => {
+        const response = await getReport(
+            "monthly",
+            "2025-01-15"
+        );
+
+        expect(response.status).toBe(200);
+
+        expect(response.body.data.hasReadings)
+            .toBe(false);
+
+        const chartData = response.body.data.chartData;
+
+        expect(chartData).toHaveLength(31);
+
+        expect(
+            chartData.every(item =>
+                item.maximum === null &&
+                item.minimum === null &&
+                item.average === null &&
+                item.count === 0
+            )
+        ).toBe(true);
+    });
+
+
+    it("handles February in a leap year", async () => {
+        const response = await getReport(
+            "monthly",
+            "2024-03-15"
+        );
+
+        expect(response.status).toBe(200);
+
+        const chartData = response.body.data.chartData;
+
+        expect(chartData).toHaveLength(29);
+
+        expect(chartData[28].date)
+            .toBe("2024-02-29");
+    });
+
+
+    it("handles February in a non-leap year", async () => {
+        const response = await getReport(
+            "monthly",
+            "2026-03-15"
+        );
+
+        expect(response.status).toBe(200);
+
+        const chartData = response.body.data.chartData;
+
+        expect(chartData).toHaveLength(28);
+
+        expect(chartData[27].date)
+            .toBe("2026-02-28");
+    });
+
+
+    it("isolates monthly chart data between users", async () => {
+        const secondUser = await request(app)
+            .post("/api/auth/register")
+            .send({
+                name: "Second Patient",
+                email: "chart@example.com",
+                password: "Sweety@456"
+            });
+
+        expect(secondUser.status).toBe(201);
+
+        const secondToken =
+            secondUser.body.data.token;
+
+        const response = await request(app)
+            .get("/api/reports/monthly")
+            .query({
+                date: "2026-12-24",
+                user_id: userId
+            })
+            .set(
+                "Authorization",
+                `Bearer ${secondToken}`
+            );
+
+        expect(response.status).toBe(200);
+
+        expect(response.body.data.hasReadings)
+            .toBe(false);
+
+        expect(
+            response.body.data.chartData.every(
+                item =>
+                    item.count === 0 &&
+                    item.maximum === null &&
+                    item.minimum === null &&
+                    item.average === null
+            )
+        ).toBe(true);
+    });
+
+
+    it("keeps chart counts consistent with monthly statistics", async () => {
+        const response = await getReport(
+            "monthly",
+            "2026-12-24"
+        );
+
+        expect(response.status).toBe(200);
+
+        const { statistics, chartData } =
+            response.body.data;
+
+        const totalChartReadings = chartData.reduce(
+            (sum, item) => sum + item.count,
+            0
+        );
+
+        expect(totalChartReadings).toBe(
+            statistics.count
+        );
+
+        expect(totalChartReadings).toBe(4);
+    });
+
 });

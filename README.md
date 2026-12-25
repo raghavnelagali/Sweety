@@ -448,7 +448,7 @@ npm run build
 
 ### Reading History
 
-![Reading History](screenshots/readings.png)
+![Reading History](screenshots/pagination-readings.png)
 
 ### Add Reading
 
@@ -464,7 +464,7 @@ npm run build
 
 ### Previous Month Report
 
-![Previous Month Report](screenshots/monthly-report.png)
+![Previous Month Report](screenshots/monthly-glucose-chart.png)
 
 ## Notes and Assumptions
 

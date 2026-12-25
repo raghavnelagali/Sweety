@@ -242,3 +242,79 @@ export const deleteReading = async (
 
     return result.rows[0];
 };
+
+export const getPaginatedReadings = async (
+    userId,
+    date,
+    page = 1,
+    limit = 20
+) => {
+    const offset = (page - 1) * limit;
+
+    const values = [userId];
+
+    let whereClause = "WHERE user_id = $1";
+
+    if (date) {
+        values.push(date);
+
+        whereClause += ` AND reading_date = $${values.length}`;
+    }
+
+    // Count all matching records.
+
+    const countResult = await pool.query(
+        `
+        SELECT COUNT(*)::INTEGER AS total
+        FROM readings
+        ${whereClause}
+        `,
+        values
+    );
+
+    const totalRecords = countResult.rows[0].total;
+
+    const totalPages = Math.ceil(
+        totalRecords / limit
+    );
+
+    // Retrieve only the requested page.
+
+    const paginationValues = [
+        ...values,
+        limit,
+        offset
+    ];
+
+    const limitPosition = values.length + 1;
+    const offsetPosition = values.length + 2;
+
+    const result = await pool.query(
+        `
+        SELECT ${READING_FIELDS}
+        FROM readings
+        ${whereClause}
+        ORDER BY
+            reading_date DESC,
+            ${SLOT_ORDER} ASC,
+            id DESC
+        LIMIT $${limitPosition}
+        OFFSET $${offsetPosition}
+        `,
+        paginationValues
+    );
+
+    return {
+        readings: result.rows,
+
+        pagination: {
+            currentPage: page,
+            limit,
+            totalRecords,
+            totalPages,
+            hasNextPage: page < totalPages,
+            hasPreviousPage:
+                totalPages > 0 && page > 1
+        }
+    };
+};

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -8,11 +9,13 @@ import EmptyState from "../components/common/EmptyState";
 
 import StatisticsCards from "../components/reports/StatisticsCards";
 import DailyReadings from "../components/reports/DailyReadings";
+import MonthlyGlucoseChart from "../components/reports/MonthlyGlucoseChart";
 
 import {
     getTodayDate,
     formatDate
 } from "../utils/dateUtils";
+
 
 const REPORT_TYPES = [
     {
@@ -32,6 +35,7 @@ const REPORT_TYPES = [
     }
 ];
 
+
 const Reports = () => {
     const [reportType, setReportType] = useState("daily");
 
@@ -50,13 +54,23 @@ const Reports = () => {
         item => item.value === reportType
     );
 
+    const isCurrentReport =
+        report?.type === reportType &&
+        report?.selectedDate === selectedDate;
+
+
     const handleDateChange = (event) => {
         const date = event.target.value;
 
-        if (date && date <= getTodayDate()) {
+        if (
+            date &&
+            date >= "0002-01-01" &&
+            date <= getTodayDate()
+        ) {
             setSelectedDate(date);
         }
     };
+
 
     return (
         <div>
@@ -71,8 +85,10 @@ const Reports = () => {
                 </p>
             </div>
 
+
             <div className="card border-0 shadow-sm mb-4">
                 <div className="card-body p-4">
+
                     <div
                         className="report-tabs mb-4"
                         role="group"
@@ -100,6 +116,7 @@ const Reports = () => {
                             </button>
                         ))}
                     </div>
+
 
                     <div className="d-flex flex-wrap align-items-end gap-3">
                         <div>
@@ -142,6 +159,7 @@ const Reports = () => {
                         </button>
                     </div>
 
+
                     <p className="small text-secondary mt-3 mb-0">
                         {reportType === "daily" &&
                             "Shows readings for the selected date."}
@@ -150,17 +168,25 @@ const Reports = () => {
                             "Shows readings from the first day of the selected month through the selected date."}
 
                         {reportType === "monthly" &&
-                            "Shows readings for the entire month preceding the selected date."}
+                            "Shows readings and glucose trends for the entire month preceding the selected date."}
                     </p>
+
                 </div>
             </div>
 
+
             {loading ? (
+
                 <Loader message="Generating report..." />
+
             ) : error ? (
+
                 <div className="card border-0 shadow-sm">
                     <div className="card-body p-4">
-                        <div className="alert alert-danger">
+                        <div
+                            className="alert alert-danger"
+                            role="alert"
+                        >
                             {error}
                         </div>
 
@@ -172,7 +198,9 @@ const Reports = () => {
                         </button>
                     </div>
                 </div>
-            ) : report ? (
+
+            ) : report && isCurrentReport ? (
+
                 <>
                     <div className="mb-3">
                         <h5 className="fw-semibold mb-2">
@@ -188,11 +216,14 @@ const Reports = () => {
                         </span>
                     </div>
 
+
                     <StatisticsCards
                         statistics={report.statistics}
                     />
 
+
                     {!report.hasReadings ? (
+
                         <div className="card border-0 shadow-sm">
                             <EmptyState
                                 icon="bi-bar-chart"
@@ -207,16 +238,34 @@ const Reports = () => {
                                 </Link>
                             </EmptyState>
                         </div>
+
                     ) : (
-                        reportType === "daily" && (
-                            <DailyReadings
-                                readings={report.readings}
-                                title="Readings for selected date"
-                            />
-                        )
+
+                        <>
+                            {report.type === "daily" && (
+                                <DailyReadings
+                                    readings={report.readings}
+                                    title="Readings for selected date"
+                                />
+                            )}
+
+                            {report.type === "monthly" && (
+                                <MonthlyGlucoseChart
+                                    chartData={report.chartData}
+                                    startDate={report.startDate}
+                                    endDate={report.endDate}
+                                />
+                            )}
+                        </>
+
                     )}
                 </>
-            ) : null}
+
+            ) : (
+
+                <Loader message="Generating report..." />
+
+            )}
         </div>
     );
 };
