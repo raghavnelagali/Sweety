@@ -9,8 +9,8 @@
     "dev": "nodemon src/server.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:init": "node database/init.js"
-
+    "db:init": "node database/init.js",
+    "db:seed": "node database/seed.js"
 },
   "keywords": [],
   "author": "",
